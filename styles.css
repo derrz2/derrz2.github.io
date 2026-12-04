@@ -137,6 +137,11 @@ h2{font-size:1.75rem;line-height:1.25;letter-spacing:-.02em;font-weight:700;colo
 .section-caption{font-size:.84rem;color:var(--muted);line-height:1.6}
 .section-caption+.section-caption{margin-top:2px}
 .section-caption span{font-size:.76rem}
+.inline-atlas-link{display:inline-flex;align-items:center;gap:5px;font-weight:600;vertical-align:middle}
+.inline-atlas-link .atlas-name{font-size:inherit}
+.inline-atlas-link:hover{text-decoration:none}
+.inline-atlas-link:hover .atlas-name{text-decoration:underline}
+.inline-atlas-logo{width:20px;height:20px;object-fit:contain;display:block;flex:none}
 
 .pub-filters{display:flex;flex-wrap:wrap;gap:6px}
 .pub-filter{padding:6px 13px;border-radius:999px;border:1px solid var(--sky-border);background:#ffffff;color:#4d5f73;font:500 .79rem/1 var(--font-sans);cursor:pointer;transition:all .14s ease}
