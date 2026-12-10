@@ -75,13 +75,14 @@
     { name: 'Interlaken', country: 'Switzerland', lat: 46.6863, lon: 7.8632, visits: 1 },
     { name: 'Bern', country: 'Switzerland', lat: 46.9480, lon: 7.4474, visits: 1 },
     { name: 'Grindelwald', country: 'Switzerland', lat: 46.6242, lon: 8.0414, visits: 1 },
+    { name: 'Helsinki', country: 'Finland', lat: 60.1699, lon: 24.9384, visits: 1, labelRegion: 'europe', label: 'Helsinki', dx: 8, dy: 3 },
     { name: 'Istanbul', country: 'Turkey', lat: 41.0082, lon: 28.9784, visits: 1, labelRegion: 'europe', label: 'Istanbul', dx: 5, dy: 4 }
   ];
 
   const VIEWS = {
     overview: [424, 56, 508, 226],
     asia: [656, 122, 326, 145],
-    europe: [442, 68, 180, 80]
+    europe: [440, 60, 186, 83]
   };
 
   function el(tag, attrs = {}) {
