@@ -1,11 +1,11 @@
 {
   "source": "Google Scholar",
   "profileUrl": "https://scholar.google.com/citations?user=Yru0cJoAAAAJ&hl=en",
-  "fetchedAt": "2026-11-09T07:02:29.665430+00:00",
+  "fetchedAt": "2026-12-10T03:25:00.000000+00:00",
   "papers": {
     "omni-fmri": {
       "citationId": "Yru0cJoAAAAJ:u5HHmVD_uO8C",
-      "count": 18,
+      "count": 21,
       "estimated": false,
       "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=4398920089430550334"
     },
@@ -23,13 +23,13 @@
     },
     "brainworld": {
       "citationId": "Yru0cJoAAAAJ:2osOgNQ5qMEC",
-      "count": 10,
+      "count": 11,
       "estimated": false,
       "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=3899683479898407188"
     },
     "flexibrain": {
       "citationId": "Yru0cJoAAAAJ:9yKSN-GCB0IC",
-      "count": 7,
+      "count": 10,
       "estimated": false,
       "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&oe=ASCII&cites=4550103037207622450"
     },
@@ -50,6 +50,18 @@
       "count": 0,
       "estimated": false,
       "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Yru0cJoAAAAJ&citation_for_view=Yru0cJoAAAAJ:UeHWp8X0CEIC"
+    },
+    "eeg-world": {
+      "citationId": "Yru0cJoAAAAJ:W7OEmFMy1HYC",
+      "count": 0,
+      "estimated": false,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Yru0cJoAAAAJ&citation_for_view=Yru0cJoAAAAJ:W7OEmFMy1HYC"
+    },
+    "coflu-brain": {
+      "citationId": "Yru0cJoAAAAJ:zYLM7Y9cAGgC",
+      "count": 0,
+      "estimated": false,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Yru0cJoAAAAJ&citation_for_view=Yru0cJoAAAAJ:zYLM7Y9cAGgC"
     }
   }
 }

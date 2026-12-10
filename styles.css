@@ -238,9 +238,9 @@ h2{font-size:1.75rem;line-height:1.25;letter-spacing:-.02em;font-weight:700;colo
 @media(max-width:600px){
   .site-header,.nav-link{height:58px}
   .header-inner{padding:0 14px;gap:8px}
-  .wordmark{font-size:1.02rem;gap:6px}
-  .wordmark .placement-logo{--logo-size:24px}
-  .header-inner nav{gap:13px;font-size:.8rem}
+  .wordmark{font-size:1rem;gap:6px}
+  .wordmark .placement-logo{--logo-size:23px}
+  .header-inner nav{gap:10px;font-size:.77rem}
   .opportunity-note{flex-direction:column;align-items:flex-start;padding:16px}
   .paper-details .paper-links{margin-left:0;width:100%}
   .footer-inner{padding:18px 16px 28px}
@@ -286,6 +286,143 @@ h2{font-size:1.75rem;line-height:1.25;letter-spacing:-.02em;font-weight:700;colo
 
 .l1-timeline{border-top:1px solid var(--line)}
 .l1-timeline .timeline-item{display:grid;grid-template-columns:152px minmax(0,1fr);gap:22px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start;background:transparent}
+
+/* Beyond Research: Hobbies & Travel Map */
+.personal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.hobby-card{
+  padding:18px 20px;
+  border-radius:12px;
+  background:rgba(255,255,255,.94);
+  border:1px solid var(--sky-border);
+  box-shadow:0 3px 14px rgba(34,83,138,.035);
+}
+.hobby-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.hobby-icon{
+  width:30px;height:30px;border-radius:8px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--sky-soft);border:1px solid var(--sky-border);color:#2c5d94;
+}
+.hobby-icon svg{width:15px;height:15px}
+.hobby-icon--music{box-shadow:inset 0 -2px 0 rgba(255,213,106,.75)}
+.hobby-icon--travel{box-shadow:inset 0 -2px 0 rgba(167,197,235,.85)}
+.hobby-card h3{font-size:.98rem;font-weight:650;color:var(--ink-strong);letter-spacing:-.01em}
+.hobby-card p{font-size:.89rem;line-height:1.68;color:#45586d}
+
+.travel-map-card{
+  margin-top:18px;
+  border-radius:14px;
+  background:#ffffff;
+  border:1px solid var(--sky-border);
+  box-shadow:0 4px 18px rgba(34,83,138,.045);
+  overflow:hidden;
+}
+.travel-map-head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:14px 20px;
+  border-bottom:1px solid var(--line);
+  background:#fafdff;
+}
+.travel-map-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.travel-map-title h3{font-size:.96rem;font-weight:650;color:var(--ink-strong);letter-spacing:-.01em}
+.travel-map-count{
+  font-size:.74rem;font-weight:600;color:#2c5685;
+  background:var(--sky-soft);border:1px solid var(--sky-border);
+  padding:2px 9px;border-radius:999px;
+}
+.travel-map-views{display:flex;flex-wrap:wrap;gap:6px}
+
+.travel-map-stage{
+  position:relative;
+  background:#f9fcff;
+  padding:0;
+}
+.travel-map-svg{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1000 / 445;
+  stroke:none;
+  user-select:none;
+}
+.tm-ocean{fill:#f9fcff}
+.tm-graticule path{fill:none;stroke:#eaf1f9;stroke-width:.75;vector-effect:non-scaling-stroke}
+.tm-land path{fill:#e4effb;stroke:#c0d8f2;stroke-width:.65;vector-effect:non-scaling-stroke}
+.tm-frame{fill:none;stroke:#d6e4f5;stroke-width:1;vector-effect:non-scaling-stroke}
+
+.tm-marker{cursor:pointer;outline:none}
+.tm-marker .tm-hit{fill:transparent;stroke:none}
+.tm-marker .tm-core{stroke:#ffffff;transition:filter .14s ease}
+.tm-marker--single .tm-core{fill:#5a90cb}
+.tm-marker--mid .tm-core{fill:#2861a1}
+.tm-marker--mid .tm-halo{fill:rgba(167,197,235,.42)}
+.tm-marker--high .tm-core{fill:#163d6b}
+.tm-marker--high .tm-halo{fill:rgba(167,197,235,.52)}
+.tm-marker--base .tm-core{fill:#FFD56A;stroke:#183a63}
+.tm-marker--base .tm-halo{fill:rgba(255,213,106,.42)}
+.tm-marker.is-hovered .tm-core,.tm-marker:focus-visible .tm-core{filter:drop-shadow(0 0 3px rgba(20,50,90,.35))}
+.tm-marker--single.is-hovered .tm-core{fill:#22538a}
+.tm-marker--mid.is-hovered .tm-core{fill:#143862}
+.tm-marker--high.is-hovered .tm-core{fill:#0e2a4a}
+
+.tm-label{
+  font-family:var(--font-sans);
+  font-weight:600;
+  fill:#25405f;
+  stroke:#ffffff;
+  paint-order:stroke fill;
+  stroke-linejoin:round;
+  pointer-events:none;
+  transition:opacity .2s ease;
+}
+.tm-label--base{fill:#5a4100;font-weight:700}
+
+.travel-map-tooltip{
+  position:absolute;
+  z-index:10;
+  pointer-events:none;
+  min-width:150px;
+  max-width:300px;
+  padding:8px 12px;
+  border-radius:10px;
+  background:rgba(255,255,255,.97);
+  border:1px solid var(--sky);
+  box-shadow:0 8px 24px rgba(20,34,51,.12);
+  backdrop-filter:blur(8px);
+}
+.tm-tip-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tm-tip-head strong{font-size:.82rem;font-weight:650;color:var(--ink-strong);line-height:1.3}
+.tm-tip-badge{
+  font-size:.69rem;font-weight:600;white-space:nowrap;
+  color:#183e69;background:var(--sky-tint);border:1px solid var(--sky-border);
+  padding:2px 7px;border-radius:999px;line-height:1.25;
+}
+.tm-tip-badge.is-base{color:#5a4000;background:#fff9e6;border-color:#f0d078}
+.tm-tip-country{font-size:.73rem;color:var(--muted);margin-top:2px;line-height:1.3}
+.tm-fallback{padding:36px 20px;text-align:center;font-size:.85rem;color:var(--muted)}
+
+.travel-map-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:11px 20px;
+  border-top:1px solid var(--line);
+  background:#fafdff;
+  font-size:.75rem;color:#52657a;
+}
+.travel-legend{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.legend-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend-dot{display:inline-block;border-radius:50%;flex:none}
+.legend-dot--base{width:13px;height:13px;background:#FFD56A;border:1.8px solid #183a63;box-shadow:0 0 0 3px rgba(255,213,106,.45)}
+.legend-dot--single{width:9px;height:9px;background:#4d86c6}
+.legend-dot--mid{width:13px;height:13px;background:#245c9c;box-shadow:0 0 0 2.5px rgba(167,197,235,.52)}
+.legend-dot--high{width:17px;height:17px;background:#143966;box-shadow:0 0 0 3px rgba(167,197,235,.58)}
+.travel-hint{font-size:.72rem;color:#7a8ea5}
+
+@media(max-width:780px){
+  .personal-grid{grid-template-columns:1fr;gap:12px}
+  .travel-map-head{padding:12px 14px}
+  .travel-map-stage{padding:0}
+  .travel-map-foot{padding:10px 14px}
+  .travel-legend{gap:10px 12px}
+}
 
 @media(max-width:780px){
   .l1-wrap{padding:28px 16px 0}
