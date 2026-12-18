@@ -1,0 +1,5 @@
+FlexiBrain, Figure 2. Mo Wang, Wenhao Ye, Junfeng Xia, Minghao Xu, Hongkai Wen and Quanying Liu (2026).
+Original figure exported from page 5 to PNG, without the desktop text overlay visible in the previous screenshot.
+https://arxiv.org/pdf/2606.11500#page=5
+https://arxiv.org/abs/2606.11500
+License CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/

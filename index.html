@@ -1,324 +1,322 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="scaling">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Wenhao Ye — Biomedical Engineering student at Shenzhen University and visiting researcher at SUSTech. Research in NeuroAI and fMRI foundation models.">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Wenhao Ye · NeuroAI &amp; fMRI Foundation Models</title>
+  <meta content="Wenhao Ye — Biomedical Engineering student at Shenzhen University and visiting researcher at SUSTech. Research in NeuroAI and fMRI foundation models." name="description"/>
   <meta name="theme-color" content="#ffffff">
-  <title>Wenhao Ye | NeuroAI &amp; fMRI Foundation Models</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/logos/46.svg?v=20261117">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261210-personal">
-  <script src="script.js?v=20261121-refined" defer></script>
-  <script src="citations.js?v=20261109-cleanup" defer></script>
-  <script src="ambient-network.js?v=20261122-particles" defer></script>
-  <script src="assets/travel-map.js?v=20261210-helsinki" defer></script>
-  <!-- Umami: visits are collected only on the published personal website. -->
-  <script>
-    (() => {
-      const url = new URL(window.location.href);
-      const choice = url.searchParams.get('analytics');
-      if (choice !== 'off' && choice !== 'on') return;
-
-      const excluded = choice === 'off';
-      // Also honor exclusion for this visit if browser storage is unavailable.
-      window.umamiBeforeSend = (_type, payload) => excluded ? false : payload;
-      let persisted = false;
-      try {
-        if (excluded) localStorage.setItem('umami.disabled', '1');
-        else localStorage.removeItem('umami.disabled');
-        persisted = true;
-      } catch (_) {}
-      url.searchParams.delete('analytics');
-      window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
-
-      document.addEventListener('DOMContentLoaded', () => {
-        const notice = document.createElement('div');
-        notice.setAttribute('role', 'status');
-        notice.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:1000;max-width:calc(100vw - 40px);box-sizing:border-box;padding:14px 18px;border:1px solid #cbdcd6;border-radius:10px;background:#f2faf6;color:#183b4e;font:14px/1.6 system-ui;box-shadow:0 4px 20px #183b4e14';
-        notice.textContent = excluded
-          ? (persisted ? '已排除此浏览器的访问统计。其他设备或浏览器需分别设置。' : '本次访问已排除；浏览器未允许保存设置，下次请再次使用排除链接。')
-          : (persisted ? '已恢复此浏览器的访问统计。' : '本次已恢复统计；浏览器未允许保存设置。');
-        document.body.appendChild(notice);
-        window.setTimeout(() => notice.remove(), 15000);
-      }, { once: true });
-    })();
-  </script>
-  <script defer src="https://cloud.umami.is/script.js"
-    data-website-id="df3b0f7f-696d-4b4d-ac0f-4ad92cf4cac5"
-    data-domains="derrz2.github.io"
-    data-exclude-hash="true"
-    data-exclude-search="true"
-    data-before-send="umamiBeforeSend"></script>
+  <link rel="icon" type="image/svg+xml" href="assets/wy-brain.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script src="controls.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="ambient-network.js" defer></script>
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-  <canvas id="ambient-network" class="ambient-network" aria-hidden="true" hidden></canvas>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="#about" aria-label="Wenhao Ye, home"><svg class="placement-logo" viewBox="0 0 128 128" fill="none" aria-hidden="true"><path d="M59 29C42 16 25 32 30 47C15 58 21 80 36 82L44 99L51 79L58 99V49M72 29C89 16 106 32 101 47C116 58 110 80 95 82V99M72 49V99M72 70H95" stroke="currentColor" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wenhao Ye<span class="wordmark-dot">.</span></span></a>
-      <nav aria-label="Main navigation">
-        <a class="nav-link active" href="#about" aria-current="location">About</a>
-        <a class="nav-link" href="#research">Research</a>
-        <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#personal">Personal</a>
-      </nav>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="light" aria-hidden="true"></div>
+  <canvas id="ambient-network" aria-hidden="true" hidden></canvas>
+  <header id="header">
+    <div class="wrap masthead">
+      <a class="wordmark" href="#about" aria-label="Wenhao Ye, home">
+        <svg id="wy-brain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+          <g stroke="#4055c8">
+            <path id="wy-fold" pathLength="100" d="M53 31C53 10 25 10 23 32C8 35 4 53 15 64C4 75 8 93 23 96C25 118 53 118 53 97V66C53 51 31 51 31 66V75"/>
+          </g>
+          <use href="#wy-fold" stroke="#dc5d4a" transform="rotate(180 64 64)"/>
+          <style>
+            @keyframes wy-signal {
+              0% {stroke-dashoffset:var(--length);opacity:0}
+              4%,27% {opacity:var(--intensity)}
+              34%,100% {stroke-dashoffset:calc(var(--length) - 128px);opacity:0}
+            }
+            @media (prefers-reduced-motion:no-preference) {
+              #wy-brain .wy-signal use {
+                animation:wy-signal 5.6s linear infinite both;
+                stroke-dasharray:var(--length) 140px;
+              }
+              #wy-brain .wy-echo use {animation-delay:.29s}
+              #wy-brain .wy-trail {--length:23px;--intensity:.25}
+              #wy-brain .wy-beam {--length:11px;--intensity:.47}
+              #wy-brain .wy-core {--length:.1px;--intensity:.98}
+              [data-motion="off"] #wy-brain .wy-signal use {animation:none}
+            }
+          </style>
+          <g class="wy-signal" stroke="white">
+            <use href="#wy-fold" class="wy-trail" stroke-width="12" opacity="0"/>
+            <use href="#wy-fold" class="wy-beam" stroke-width="11" opacity="0"/>
+            <use href="#wy-fold" class="wy-core" stroke-width="8" opacity="0"/>
+            <g class="wy-echo" transform="rotate(180 64 64)">
+              <use href="#wy-fold" class="wy-trail" stroke-width="12" opacity="0"/>
+              <use href="#wy-fold" class="wy-beam" stroke-width="11" opacity="0"/>
+              <use href="#wy-fold" class="wy-core" stroke-width="8" opacity="0"/>
+            </g>
+          </g>
+        </svg>
+        <span>Wenhao Ye</span>
+      </a>
+      <nav aria-label="Main navigation" id="nav"><div class="track nav-track" role="tablist" aria-label="Sections"><a href="#about">About</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#personal">Personal</a></div></nav>
+      <div class="header-actions">
+        <div id="contact-button"><button type="button" class="glass-button contact" data-dialog="contact" aria-haspopup="dialog"><span class="btn-inner"><svg aria-hidden="true" class="icon i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg>Contact</span></button></div>
+      </div>
     </div>
   </header>
-
-
-  <main id="main" class="l1-wrap">
-    <section id="about" class="section l1-hero">
-      <div class="l1-hero-grid">
-        <div class="l1-hero-text">
-          <div class="about-imprint" aria-hidden="true"><svg class="placement-logo" viewBox="0 0 128 128" fill="none" aria-hidden="true"><path d="M59 29C42 16 25 32 30 47C15 58 21 80 36 82L44 99L51 79L58 99V49M72 29C89 16 106 32 101 47C116 58 110 80 95 82V99M72 49V99M72 70H95" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div class="eyebrow"><span class="gold-dot" aria-hidden="true"></span>BRAIN SCIENCE × MACHINE LEARNING</div>
-          <h1 class="l1-name">Wenhao Ye</h1>
-          <p class="l1-intro">I study how to learn meaningful representations of the human brain, with the goal of bridging the gap between brain modeling and real-world applications through AI.</p>
-          <div class="bio-prose">
-            <p>I am an undergraduate in <strong>Biomedical Engineering at Shenzhen University</strong>, and a visiting research student at the <strong><span class="inline-lab-logo" aria-hidden="true"><img src="assets/ncclab-logo.png" alt="" width="460" height="460" decoding="async"></span>Neural Computing and Control (NCC) Lab, SUSTech</strong>, advised by <a href="https://scholar.google.com/citations?hl=en&amp;user=UpP9hJ8AAAAJ" target="_blank" rel="noopener">Prof. Quanying Liu</a>. I also have the opportunity to collaborate with <a href="https://scholar.google.com/citations?user=SSbjWKAAAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Hongkai Wen</a> and <a href="https://scholar.google.com/citations?user=0MtAVz4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Jianfeng Feng</a> at <strong class="inline-university"><span class="inline-uni-badge" aria-hidden="true"><img class="inline-university-logo" src="assets/fudan-logo.svg" alt="" width="512" height="511" decoding="async"></span>Fudan University</strong> and <strong class="inline-university"><span class="inline-uni-badge" aria-hidden="true"><img class="inline-university-logo" src="assets/warwick-crest.svg" alt="" width="52" height="75" decoding="async"></span>the University of Warwick</strong>.</p>
-            <p>My research focuses on <strong>NeuroAI</strong>, particularly foundation models and representation learning for fMRI. I am also exploring trustworthy AI systems with JEPA and uncertainty-aware learning.</p>
+  <main class="wrap" id="main">
+    <section id="about" aria-labelledby="name">
+      <div class="intro">
+        <div class="eyebrow">Brain Science <span>×</span> <span class="discipline">Machine Learning</span></div>
+        <h1 id="name">Wenhao Ye</h1>
+        <p class="mobile-place">Shenzhen, China</p>
+        <p class="lead">I study how to learn meaningful representations of the human brain, with the goal of bridging the gap between brain modeling and real-world applications through AI.</p>
+        <div class="bio">
+          <p>I am an undergraduate in Biomedical Engineering at <strong><span class="org-start"><span class="affiliation-mark mark-szu" aria-hidden="true"><img src="assets/szu.webp" alt=""></span>Shenzhen</span> University</strong>, and a visiting research student at the <span class="org-start"><span class="affiliation-mark mark-ncc" aria-hidden="true"><img src="assets/ncclab.webp" alt=""></span>Neural</span> Computing and Control (NCC) Lab, <strong><span class="org-start"><span class="affiliation-mark mark-sustech" aria-hidden="true"><img src="assets/sustech.webp" alt=""></span>SUSTech</span></strong>, advised by <a href="https://scholar.google.com/citations?hl=en&amp;user=UpP9hJ8AAAAJ" rel="noopener" target="_blank">Prof. Quanying Liu</a>.</p>
+          <p>I also have the opportunity to collaborate with <a href="https://scholar.google.com/citations?user=SSbjWKAAAAAJ&amp;hl=en" rel="noopener" target="_blank">Prof. Hongkai Wen</a> and <a href="https://scholar.google.com/citations?user=0MtAVz4AAAAJ&amp;hl=en" rel="noopener" target="_blank">Prof. Jianfeng Feng</a> at <strong><span class="org-start"><span class="affiliation-mark mark-fudan" aria-hidden="true"><img src="assets/fudan-logo.svg" alt=""></span>Fudan</span> University</strong> and <strong><span class="org-start"><span class="affiliation-mark mark-warwick" aria-hidden="true"><img src="assets/warwick-crest.svg" alt=""></span>the University</span> of Warwick</strong>.</p>
+          <p>My research focuses on <strong>NeuroAI</strong>, particularly foundation models and representation learning for fMRI. I am also exploring trustworthy AI systems with JEPA and uncertainty-aware learning. I’m also interested in brain–computer interfaces and how we can use brain models in real-world settings.</p>
+        </div>
+        <button class="availability" data-dialog="contact" type="button"><i aria-hidden="true"></i><span>Looking for a position starting in <strong>Fall 2027</strong></span><svg aria-hidden="true" class="icon i-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+      </div>
+      <div class="portrait-column">
+        <div class="portrait">
+          <div class="portrait-image">
+            <img src="assets/portrait.webp" alt="Wenhao Ye" width="824" height="997" fetchpriority="high">
           </div>
+          <div id="location" class="place"><svg aria-hidden="true" class="icon i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Shenzhen, China</div>
+        </div>
+        <div id="socials">
+          <a class="glass-button" href="mailto:wenhao041211@gmail.com"><span class="btn-inner"><svg aria-hidden="true" class="icon i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg>Email</span></a>
+          <a class="glass-button" href="https://scholar.google.com/citations?user=Yru0cJoAAAAJ" target="_blank" rel="noopener"><span class="btn-inner"><svg aria-hidden="true" class="icon i-scholar" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5L2 8Zm4 2.5v6c4 3 8 3 12 0v-6M22 8v7"/></svg><span>Google Scholar</span></span></a>
+          <a class="glass-button" href="https://github.com/derrz2" target="_blank" rel="noopener"><span class="btn-inner"><svg aria-hidden="true" class="icon i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7C5.65.7.5 5.9.5 12.32c0 5.13 3.3 9.48 7.86 11.01.57.11.79-.25.79-.56l-.02-2.17c-3.19.7-3.86-1.37-3.86-1.37-.52-1.35-1.27-1.7-1.27-1.7-1.05-.73.08-.71.08-.71 1.16.09 1.77 1.21 1.77 1.21 1.03 1.78 2.7 1.27 3.35.97.1-.75.4-1.27.73-1.56-2.55-.3-5.23-1.29-5.23-5.74 0-1.27.45-2.3 1.18-3.12-.12-.29-.51-1.48.11-3.07 0 0 .96-.31 3.16 1.19a10.9 10.9 0 0 1 5.75 0c2.2-1.5 3.16-1.19 3.16-1.19.62 1.59.23 2.78.11 3.07.74.82 1.18 1.85 1.18 3.12 0 4.46-2.68 5.44-5.24 5.73.41.36.78 1.07.78 2.16l-.01 3.18c0 .31.2.68.79.56a11.61 11.61 0 0 0 7.83-11.01C23.5 5.9 18.35.7 12 .7Z"/></svg>GitHub</span></a>
+        </div>
+      </div>
+    </section>
+    <section id="research" class="section" aria-labelledby="pub-heading">
+      <div class="section-head research-head">
+        <h2 id="pub-heading">Publications <span id="count" role="status">7</span></h2>
+        <div id="filters">
+          <div class="track filters" role="radiogroup" aria-label="Filter publications">
+            <button type="button" data-kind="conference">Accepted</button>
+            <button type="button" data-kind="first">First / Co-first</button>
+            <button type="button" data-kind="preprint">Preprints</button>
+            <button type="button" data-kind="all">All</button>
+          </div>
+        </div>
+      </div>
+      <div id="publications-list">
+      <article class="paper featured" data-kind="conference" data-first="1">
+        <button type="button" class="figure" data-preview="https://arxiv.org/abs/2601.23090" aria-label="Enlarge figure for Omni-fMRI: A Universal Atlas-Free fMRI Foundation Model">
+          <img alt="Omni-fMRI dynamic patching and pretraining framework" decoding="async" height="290" loading="lazy" src="assets/omni-preview.webp" data-full="assets/omni-fmri.png" width="440"/><span class="expand"><svg aria-hidden="true" class="icon i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+        </button>
+        <div class="paper-content">
+          <div class="paper-meta"><span class="venue">ICML 2026</span><span class="author-position">Co-first author</span></div>
+          <h3><a href="https://arxiv.org/abs/2601.23090" rel="noopener" target="_blank">Omni-fMRI: A Universal Atlas-Free fMRI Foundation Model</a></h3>
+          <p class="authors">M. Wang*, <strong>Wenhao Ye*</strong>, J. Xia, J. Zhang, X. Pan, M. Xu, H. Deng, H. Wen<sup>†</sup>, Q. Liu<sup>†</sup></p>
+          <p class="paper-summary">Dynamic patching enables efficient, atlas-free representation learning directly from voxel-level fMRI.</p>
+          <div class="paper-actions"><a class="resource resource-paper" href="https://arxiv.org/abs/2601.23090" target="_blank" rel="noopener" title="Open on arXiv"><img alt="" width="16" height="16" src="assets/arxiv.png">Paper</a> <a class="resource resource-code" href="https://github.com/OneMore1/Omni-fMRI" target="_blank" rel="noopener" title="Open on GitHub"><svg aria-hidden="true" class="icon i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7C5.65.7.5 5.9.5 12.32c0 5.13 3.3 9.48 7.86 11.01.57.11.79-.25.79-.56l-.02-2.17c-3.19.7-3.86-1.37-3.86-1.37-.52-1.35-1.27-1.7-1.27-1.7-1.05-.73.08-.71.08-.71 1.16.09 1.77 1.21 1.77 1.21 1.03 1.78 2.7 1.27 3.35.97.1-.75.4-1.27.73-1.56-2.55-.3-5.23-1.29-5.23-5.74 0-1.27.45-2.3 1.18-3.12-.12-.29-.51-1.48.11-3.07 0 0 .96-.31 3.16 1.19a10.9 10.9 0 0 1 5.75 0c2.2-1.5 3.16-1.19 3.16-1.19.62 1.59.23 2.78.11 3.07.74.82 1.18 1.85 1.18 3.12 0 4.46-2.68 5.44-5.24 5.73.41.36.78 1.07.78 2.16l-.01 3.18c0 .31.2.68.79.56a11.61 11.61 0 0 0 7.83-11.01C23.5 5.9 18.35.7 12 .7Z"/></svg>Code</a> <a class="resource resource-website" href="https://www.fmriatlas.com/models/omni-fmri" target="_blank" rel="noopener" title="Open on fMRI Atlas"><img alt="" width="16" height="16" src="assets/fmri-atlas.webp">Website</a><a class="citation-link" data-paper="omni-fmri" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=4398920089430550334" target="_blank" rel="noopener" title="Google Scholar · 18 Dec 2026"><svg aria-hidden="true" class="icon i-graph" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V5m7 15V9" stroke-width="2.7"/></svg> Cited by <span class="citation-count">21</span></a></div>
+        </div>
+      </article>
+      <article class="paper featured" data-kind="conference" data-first="1">
+        <button type="button" class="figure" data-preview="https://arxiv.org/abs/2606.11500" aria-label="Enlarge figure for FlexiBrain: Resolution-Agnostic Voxel-Level Encoding for Native fMRI">
+          <img alt="FlexiBrain resolution-agnostic fMRI encoding architecture" decoding="async" height="290" loading="lazy" src="assets/flexi-preview.webp" data-full="assets/flexibrain.png" width="440"/><span class="expand"><svg aria-hidden="true" class="icon i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+        </button>
+        <div class="paper-content">
+          <div class="paper-meta"><span class="venue">ECCV 2026</span><span class="author-position">Co-first author</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.11500" rel="noopener" target="_blank">FlexiBrain: Resolution-Agnostic Voxel-Level Encoding for Native fMRI</a></h3>
+          <p class="authors">M. Wang*, <strong>Wenhao Ye*</strong>, J. Xia*, M. Xu, H. Wen<sup>†</sup>, Q. Liu<sup>†</sup></p>
+          <p class="paper-summary">Physical-unit patching and Mamba-JEPA learn native-space fMRI representations across different acquisition resolutions.</p>
+          <div class="paper-actions"><a class="resource resource-paper" href="https://arxiv.org/abs/2606.11500" target="_blank" rel="noopener" title="Open on arXiv"><img alt="" width="16" height="16" src="assets/arxiv.png">Paper</a> <a class="resource resource-code" href="https://github.com/OneMore1/FlexiBrain" target="_blank" rel="noopener" title="Open on GitHub"><svg aria-hidden="true" class="icon i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7C5.65.7.5 5.9.5 12.32c0 5.13 3.3 9.48 7.86 11.01.57.11.79-.25.79-.56l-.02-2.17c-3.19.7-3.86-1.37-3.86-1.37-.52-1.35-1.27-1.7-1.27-1.7-1.05-.73.08-.71.08-.71 1.16.09 1.77 1.21 1.77 1.21 1.03 1.78 2.7 1.27 3.35.97.1-.75.4-1.27.73-1.56-2.55-.3-5.23-1.29-5.23-5.74 0-1.27.45-2.3 1.18-3.12-.12-.29-.51-1.48.11-3.07 0 0 .96-.31 3.16 1.19a10.9 10.9 0 0 1 5.75 0c2.2-1.5 3.16-1.19 3.16-1.19.62 1.59.23 2.78.11 3.07.74.82 1.18 1.85 1.18 3.12 0 4.46-2.68 5.44-5.24 5.73.41.36.78 1.07.78 2.16l-.01 3.18c0 .31.2.68.79.56a11.61 11.61 0 0 0 7.83-11.01C23.5 5.9 18.35.7 12 .7Z"/></svg>Code</a> <a class="resource resource-website" href="https://www.fmriatlas.com/models/flexibrain" target="_blank" rel="noopener" title="Open on fMRI Atlas"><img alt="" width="16" height="16" src="assets/fmri-atlas.webp">Website</a><a class="citation-link" data-paper="flexibrain" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=4550103037207622450" target="_blank" rel="noopener" title="Google Scholar · 18 Dec 2026"><svg aria-hidden="true" class="icon i-graph" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V5m7 15V9" stroke-width="2.7"/></svg> Cited by <span class="citation-count">10</span></a></div>
+        </div>
+      </article>
+      <article class="paper featured" data-kind="conference" data-first="1">
+        <button type="button" class="figure" data-preview="https://arxiv.org/abs/2609.27232" aria-label="Enlarge figure for A Scaling Study for fMRI Foundation Models">
+          <img alt="Scaling study results for fMRI foundation models" decoding="async" height="796" loading="lazy" src="assets/study-still.webp" data-full="assets/scaling-study.png" data-animation="assets/scaling-study.mp4" width="1440"/><video loop muted playsinline preload="none" aria-hidden="true" data-preview-video="assets/study-preview.mp4" hidden></video><span class="expand"><svg aria-hidden="true" class="icon i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+        </button>
+        <div class="paper-content">
+          <div class="paper-meta"><span class="venue">AAAI 2027</span><span class="author-position">First author</span></div>
+          <h3><a href="https://arxiv.org/abs/2609.27232" rel="noopener" target="_blank">A Scaling Study for fMRI Foundation Models</a></h3>
+          <p class="authors"><strong>Wenhao Ye</strong>, X. Pan, J. Xia, J. Zhang, J. Yu, M. Wang<sup>†</sup>, Q. Liu<sup>†</sup></p>
+          <p class="paper-summary">A controlled scaling study reveals how data size, model capacity, and training duration jointly affect fMRI performance.</p>
+          <div class="paper-actions"><a class="resource resource-paper" href="https://arxiv.org/abs/2609.27232" target="_blank" rel="noopener" title="Open on arXiv"><img alt="" width="16" height="16" src="assets/arxiv.png">Paper</a> <a class="resource resource-code" href="https://github.com/derrz2/neurojepa" target="_blank" rel="noopener" title="Open on GitHub"><svg aria-hidden="true" class="icon i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7C5.65.7.5 5.9.5 12.32c0 5.13 3.3 9.48 7.86 11.01.57.11.79-.25.79-.56l-.02-2.17c-3.19.7-3.86-1.37-3.86-1.37-.52-1.35-1.27-1.7-1.27-1.7-1.05-.73.08-.71.08-.71 1.16.09 1.77 1.21 1.77 1.21 1.03 1.78 2.7 1.27 3.35.97.1-.75.4-1.27.73-1.56-2.55-.3-5.23-1.29-5.23-5.74 0-1.27.45-2.3 1.18-3.12-.12-.29-.51-1.48.11-3.07 0 0 .96-.31 3.16 1.19a10.9 10.9 0 0 1 5.75 0c2.2-1.5 3.16-1.19 3.16-1.19.62 1.59.23 2.78.11 3.07.74.82 1.18 1.85 1.18 3.12 0 4.46-2.68 5.44-5.24 5.73.41.36.78 1.07.78 2.16l-.01 3.18c0 .31.2.68.79.56a11.61 11.61 0 0 0 7.83-11.01C23.5 5.9 18.35.7 12 .7Z"/></svg>Code</a> <a class="resource resource-website" href="https://www.fmriatlas.com/models/scaling-study" target="_blank" rel="noopener" title="Open on fMRI Atlas"><img alt="" width="16" height="16" src="assets/fmri-atlas.webp">Website</a><a class="citation-link" data-paper="scaling-study" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Yru0cJoAAAAJ&amp;pagesize=100&amp;citation_for_view=Yru0cJoAAAAJ:UeHWp8X0CEIC" target="_blank" rel="noopener" title="Google Scholar · 18 Dec 2026"><svg aria-hidden="true" class="icon i-graph" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V5m7 15V9" stroke-width="2.7"/></svg> Cited by <span class="citation-count">0</span></a></div>
+        </div>
+      </article>
+      <article class="paper compact" data-kind="conference" data-first="0">
+        
+        <div class="paper-content">
+          <div class="paper-meta"><span class="venue">NeurIPS 2026</span><span class="author-position">Second author</span><span class="award"><i aria-hidden="true" class="gold-pip"></i>Oral · Top 0.36%</span></div>
+          <h3><a href="https://arxiv.org/abs/2606.17742" rel="noopener" target="_blank">BrainWorld: A Structural-Prior World Model for Whole-Brain 4D fMRI Generation</a></h3>
+          <p class="authors">J. Xia, <strong>Wenhao Ye</strong>, J. Zhang, X. Pan, M. Wang<sup>†</sup>, Q. Liu<sup>†</sup></p>
           
-        <div class="social-links">
-          <a href="mailto:wenhao041211@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span><em class="ext-arrow" aria-hidden="true">↗</em></a>
-          <a href="https://scholar.google.com/citations?user=Yru0cJoAAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-6 10 6-10 6L2 9Zm4 3v6c4 3 8 3 12 0v-6M22 9v8"/></svg><span>Google Scholar</span><em class="ext-arrow" aria-hidden="true">↗</em></a>
-          <a href="https://github.com/derrz2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-2.7c3.3-.4 6.8-1.6 6.8-7.3a5.7 5.7 0 0 0-1.5-4 5.3 5.3 0 0 0-.1-4S18-.4 15 1.5a14.4 14.4 0 0 0-7 0C5-.4 3.8 0 3.8 0a5.3 5.3 0 0 0-.1 4A5.7 5.7 0 0 0 2.2 8c0 5.7 3.5 6.9 6.8 7.3A3.5 3.5 0 0 0 8 18v4" transform="translate(1 2) scale(.9)"/></svg><span>GitHub</span><em class="ext-arrow" aria-hidden="true">↗</em></a>
+          <div class="paper-actions"><a class="resource resource-paper" href="https://arxiv.org/abs/2606.17742" target="_blank" rel="noopener" title="Open on arXiv"><img alt="" width="16" height="16" src="assets/arxiv.png">Paper</a> <a class="resource resource-code" href="https://github.com/REDMAO4869/BrainWorld" target="_blank" rel="noopener" title="Open on GitHub"><svg aria-hidden="true" class="icon i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7C5.65.7.5 5.9.5 12.32c0 5.13 3.3 9.48 7.86 11.01.57.11.79-.25.79-.56l-.02-2.17c-3.19.7-3.86-1.37-3.86-1.37-.52-1.35-1.27-1.7-1.27-1.7-1.05-.73.08-.71.08-.71 1.16.09 1.77 1.21 1.77 1.21 1.03 1.78 2.7 1.27 3.35.97.1-.75.4-1.27.73-1.56-2.55-.3-5.23-1.29-5.23-5.74 0-1.27.45-2.3 1.18-3.12-.12-.29-.51-1.48.11-3.07 0 0 .96-.31 3.16 1.19a10.9 10.9 0 0 1 5.75 0c2.2-1.5 3.16-1.19 3.16-1.19.62 1.59.23 2.78.11 3.07.74.82 1.18 1.85 1.18 3.12 0 4.46-2.68 5.44-5.24 5.73.41.36.78 1.07.78 2.16l-.01 3.18c0 .31.2.68.79.56a11.61 11.61 0 0 0 7.83-11.01C23.5 5.9 18.35.7 12 .7Z"/></svg>Code</a> <a class="resource resource-website" href="https://www.fmriatlas.com/models/brainworld" target="_blank" rel="noopener" title="Open on fMRI Atlas"><img alt="" width="16" height="16" src="assets/fmri-atlas.webp">Website</a><a class="citation-link" data-paper="brainworld" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=3899683479898407188" target="_blank" rel="noopener" title="Google Scholar · 18 Dec 2026"><svg aria-hidden="true" class="icon i-graph" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V5m7 15V9" stroke-width="2.7"/></svg> Cited by <span class="citation-count">11</span></a></div>
         </div>
-
-        </div>
-        <aside class="l1-portrait-col" aria-label="Portrait and affiliation">
-          <div class="profile-photo l1-photo"><img src="assets/wenhao-portrait-lamp-removed.png" alt="Wenhao Ye" width="1140" height="1380" loading="eager" decoding="async"></div>
-          <div class="l1-id-box">
-            <div class="l1-id-row"><strong>Shenzhen University</strong><span>B.Eng. · Biomedical Engineering</span></div>
-            <div class="l1-id-row"><strong>SUSTech · NCC Lab</strong><span>Visiting Research Student</span></div>
-            <p class="l1-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Shenzhen, China</span></p>
-          </div>
-        </aside>
-      </div>
-
-      <div class="l1-below-hero">
+      </article>
+      <article class="paper compact" data-kind="conference" data-first="0">
         
-        <aside class="opportunity-note" aria-label="Availability and collaboration">
-          <ul class="opportunity-list">
-            <li class="opportunity-item">
-              <span class="gold-dot" aria-hidden="true"></span>
-              <p><strong>Looking for a position starting in <span class="fall-accent">Fall 2027.</span></strong> Feel free to contact me at <a href="mailto:wenhao041211@gmail.com">wenhao041211@gmail.com</a>.</p>
-            </li>
-            <li class="opportunity-item">
-              <span class="sky-dot" aria-hidden="true"></span>
-              <p><strong>Questions &amp; collaborations welcome.</strong> I am always happy to discuss any questions about my work and explore potential collaborations.</p>
-            </li>
-          </ul>
-          <button type="button" class="copy-email-btn" data-copy-email="wenhao041211@gmail.com" aria-label="Copy email address">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-text>Copy email</span>
-          </button>
-        </aside>
-
-        <div class="interest-list" aria-label="Research interests"><span>fMRI foundation models</span><span>Representation learning</span><span>Brain–computer interfaces</span></div>
+        <div class="paper-content">
+          <div class="paper-meta"><span class="venue">NeurIPS 2026</span><span class="author-position">Second author</span></div>
+          <h3><a href="https://arxiv.org/abs/2609.31204" rel="noopener" target="_blank">FlatCLIP: A Geometry-Aware Surface-Level Baseline for fMRI Representation Learning</a></h3>
+          <p class="authors">M. Wang, <strong>Wenhao Ye</strong>, Z. Ning, J. Zuo, J. Xia, H. Wen<sup>†</sup>, Q. Liu<sup>†</sup></p>
+          
+          <div class="paper-actions"><a class="resource resource-paper" href="https://arxiv.org/abs/2609.31204" target="_blank" rel="noopener" title="Open on arXiv"><img alt="" width="16" height="16" src="assets/arxiv.png">Paper</a> <a class="resource resource-code" href="https://github.com/OneMore1/FlatClip" target="_blank" rel="noopener" title="Open on GitHub"><svg aria-hidden="true" class="icon i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7C5.65.7.5 5.9.5 12.32c0 5.13 3.3 9.48 7.86 11.01.57.11.79-.25.79-.56l-.02-2.17c-3.19.7-3.86-1.37-3.86-1.37-.52-1.35-1.27-1.7-1.27-1.7-1.05-.73.08-.71.08-.71 1.16.09 1.77 1.21 1.77 1.21 1.03 1.78 2.7 1.27 3.35.97.1-.75.4-1.27.73-1.56-2.55-.3-5.23-1.29-5.23-5.74 0-1.27.45-2.3 1.18-3.12-.12-.29-.51-1.48.11-3.07 0 0 .96-.31 3.16 1.19a10.9 10.9 0 0 1 5.75 0c2.2-1.5 3.16-1.19 3.16-1.19.62 1.59.23 2.78.11 3.07.74.82 1.18 1.85 1.18 3.12 0 4.46-2.68 5.44-5.24 5.73.41.36.78 1.07.78 2.16l-.01 3.18c0 .31.2.68.79.56a11.61 11.61 0 0 0 7.83-11.01C23.5 5.9 18.35.7 12 .7Z"/></svg>Code</a> <a class="resource resource-website" href="https://www.fmriatlas.com/models/flatclip" target="_blank" rel="noopener" title="Open on fMRI Atlas"><img alt="" width="16" height="16" src="assets/fmri-atlas.webp">Website</a><a class="citation-link" data-paper="flatclip" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=8115572592746460629,5849388339674955692" target="_blank" rel="noopener" title="Google Scholar · 18 Dec 2026"><svg aria-hidden="true" class="icon i-graph" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V5m7 15V9" stroke-width="2.7"/></svg> Cited by <span class="citation-count">1</span></a></div>
+        </div>
+      </article>
+      <article class="paper compact" data-kind="conference" data-first="0">
+        
+        <div class="paper-content">
+          <div class="paper-meta"><span class="venue">MICCAI 2026</span><span class="author-position">Second author</span><span class="award"><i aria-hidden="true" class="gold-pip"></i>Best Paper &amp; Young Scientist Award shortlist · Top 0.5%</span></div>
+          <h3><a href="https://arxiv.org/abs/2604.12683" rel="noopener" target="_blank">Brain-DiT: A Universal Multi-state fMRI Foundation Model with Metadata-Conditioned Pretraining</a></h3>
+          <p class="authors">J. Xia, <strong>Wenhao Ye</strong>, X. Pan, X. Shen, M. Wang<sup>†</sup>, Q. Liu<sup>†</sup></p>
+          
+          <div class="paper-actions"><a class="resource resource-paper" href="https://arxiv.org/abs/2604.12683" target="_blank" rel="noopener" title="Open on arXiv"><img alt="" width="16" height="16" src="assets/arxiv.png">Paper</a> <a class="resource resource-code" href="https://github.com/REDMAO4869/Brain-DiT" target="_blank" rel="noopener" title="Open on GitHub"><svg aria-hidden="true" class="icon i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7C5.65.7.5 5.9.5 12.32c0 5.13 3.3 9.48 7.86 11.01.57.11.79-.25.79-.56l-.02-2.17c-3.19.7-3.86-1.37-3.86-1.37-.52-1.35-1.27-1.7-1.27-1.7-1.05-.73.08-.71.08-.71 1.16.09 1.77 1.21 1.77 1.21 1.03 1.78 2.7 1.27 3.35.97.1-.75.4-1.27.73-1.56-2.55-.3-5.23-1.29-5.23-5.74 0-1.27.45-2.3 1.18-3.12-.12-.29-.51-1.48.11-3.07 0 0 .96-.31 3.16 1.19a10.9 10.9 0 0 1 5.75 0c2.2-1.5 3.16-1.19 3.16-1.19.62 1.59.23 2.78.11 3.07.74.82 1.18 1.85 1.18 3.12 0 4.46-2.68 5.44-5.24 5.73.41.36.78 1.07.78 2.16l-.01 3.18c0 .31.2.68.79.56a11.61 11.61 0 0 0 7.83-11.01C23.5 5.9 18.35.7 12 .7Z"/></svg>Code</a> <a class="resource resource-website" href="https://www.fmriatlas.com/models/brain-dit" target="_blank" rel="noopener" title="Open on fMRI Atlas"><img alt="" width="16" height="16" src="assets/fmri-atlas.webp">Website</a><a class="citation-link" data-paper="brain-dit" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=18188580104269528791" target="_blank" rel="noopener" title="Google Scholar · 18 Dec 2026"><svg aria-hidden="true" class="icon i-graph" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V5m7 15V9" stroke-width="2.7"/></svg> Cited by <span class="citation-count">14</span></a></div>
+        </div>
+      </article>
+      <article class="paper compact" data-kind="conference" data-first="0">
+        
+        <div class="paper-content">
+          <div class="paper-meta"><span class="venue">ICLR 2027</span><span class="author-position">Third author</span></div>
+          <h3><a href="https://arxiv.org/abs/2610.15450" rel="noopener" target="_blank">CoFlu-Brain: An fMRI Connectivity Foundation Model with Cofluctuation-Based Pretraining</a></h3>
+          <p class="authors">Z. Sui, J. Xia, <strong>Wenhao Ye</strong>, M. Wang<sup>†</sup>, Q. Liu<sup>†</sup></p>
+          
+          <div class="paper-actions"><a class="resource resource-paper" href="https://arxiv.org/abs/2610.15450" target="_blank" rel="noopener" title="Open on arXiv"><img alt="" width="16" height="16" src="assets/arxiv.png">Paper</a><a class="citation-link" data-paper="coflu-brain" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Yru0cJoAAAAJ&amp;pagesize=100&amp;citation_for_view=Yru0cJoAAAAJ:zYLM7Y9cAGgC" target="_blank" rel="noopener" title="Google Scholar · 18 Dec 2026"><svg aria-hidden="true" class="icon i-graph" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V5m7 15V9" stroke-width="2.7"/></svg> Cited by <span class="citation-count">0</span></a></div>
+        </div>
+      </article>
+      <article class="paper compact" data-kind="preprint" data-first="0" hidden>
+        
+        <div class="paper-content">
+          <div class="paper-meta"><span class="venue neutral">Preprint · 2026</span><span class="author-position">Second author</span></div>
+          <h3><a href="https://www.fmriatlas.com/models/brainleap" rel="noopener" target="_blank">BrainLEAP: Brain Atlases Are Spatial Tokenizers for fMRI Foundation Models</a></h3>
+          <p class="authors">M. Wang, <strong>Wenhao Ye</strong>, J. Feng<sup>†</sup>, Q. Liu<sup>†</sup>, H. Wen<sup>†</sup></p>
+          
+          <div class="paper-actions"><a class="resource resource-website" href="https://www.fmriatlas.com/models/brainleap" target="_blank" rel="noopener" title="Open on fMRI Atlas"><img alt="" width="16" height="16" src="assets/fmri-atlas.webp">Website</a> <a class="resource resource-code" href="https://github.com/OneMore1/BrainLEAP" target="_blank" rel="noopener" title="Open on GitHub"><svg aria-hidden="true" class="icon i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7C5.65.7.5 5.9.5 12.32c0 5.13 3.3 9.48 7.86 11.01.57.11.79-.25.79-.56l-.02-2.17c-3.19.7-3.86-1.37-3.86-1.37-.52-1.35-1.27-1.7-1.27-1.7-1.05-.73.08-.71.08-.71 1.16.09 1.77 1.21 1.77 1.21 1.03 1.78 2.7 1.27 3.35.97.1-.75.4-1.27.73-1.56-2.55-.3-5.23-1.29-5.23-5.74 0-1.27.45-2.3 1.18-3.12-.12-.29-.51-1.48.11-3.07 0 0 .96-.31 3.16 1.19a10.9 10.9 0 0 1 5.75 0c2.2-1.5 3.16-1.19 3.16-1.19.62 1.59.23 2.78.11 3.07.74.82 1.18 1.85 1.18 3.12 0 4.46-2.68 5.44-5.24 5.73.41.36.78 1.07.78 2.16l-.01 3.18c0 .31.2.68.79.56a11.61 11.61 0 0 0 7.83-11.01C23.5 5.9 18.35.7 12 .7Z"/></svg>Code</a> <a class="resource resource-weights" href="https://huggingface.co/OneMore1/BrainLEAP" target="_blank" rel="noopener" title="Open on Hugging Face"><img alt="" width="16" height="16" src="assets/huggingface.svg">Weights</a></div>
+        </div>
+      </article>
+      <article class="paper compact" data-kind="preprint" data-first="0" hidden>
+        
+        <div class="paper-content">
+          <div class="paper-meta"><span class="venue neutral">Preprint · 2026</span><span class="author-position">Second author</span></div>
+          <h3><a href="https://arxiv.org/abs/2611.32825" rel="noopener" target="_blank">EEG-World: Context-Conditioned Dynamics of the Watching Brain</a></h3>
+          <p class="authors">J. Zhang*, J. Zuo*, <strong>Wenhao Ye</strong>, J. Xia, X. Chen, M. Wang<sup>†</sup>, Q. Liu<sup>†</sup></p>
+          
+          <div class="paper-actions"><a class="resource resource-paper" href="https://arxiv.org/abs/2611.32825" target="_blank" rel="noopener" title="Open on arXiv"><img alt="" width="16" height="16" src="assets/arxiv.png">Paper</a><a class="citation-link" data-paper="eeg-world" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Yru0cJoAAAAJ&amp;pagesize=100&amp;citation_for_view=Yru0cJoAAAAJ:W7OEmFMy1HYC" target="_blank" rel="noopener" title="Google Scholar · 18 Dec 2026"><svg aria-hidden="true" class="icon i-graph" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V5m7 15V9" stroke-width="2.7"/></svg> Cited by <span class="citation-count">0</span></a></div>
+        </div>
+      </article>
+      <article class="paper compact" data-kind="preprint" data-first="0" hidden>
+        
+        <div class="paper-content">
+          <div class="paper-meta"><span class="venue neutral">Preprint · 2026</span><span class="author-position">Second author</span></div>
+          <h3><a href="https://arxiv.org/abs/2609.10518" rel="noopener" target="_blank">BrainTaskonomy: Learning How to Pretrain and What to Transfer in fMRI Foundation Models</a></h3>
+          <p class="authors">J. Xia, <strong>Wenhao Ye</strong>, J. Zhang, J. Zuo, M. Wang<sup>†</sup>, Q. Liu<sup>†</sup></p>
+          
+          <div class="paper-actions"><a class="resource resource-paper" href="https://arxiv.org/abs/2609.10518" target="_blank" rel="noopener" title="Open on arXiv"><img alt="" width="16" height="16" src="assets/arxiv.png">Paper</a> <a class="resource resource-website" href="https://www.fmriatlas.com/models/braintaskonomy" target="_blank" rel="noopener" title="Open on fMRI Atlas"><img alt="" width="16" height="16" src="assets/fmri-atlas.webp">Website</a><a class="citation-link" data-paper="braintaskonomy" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=17710821284854602928" target="_blank" rel="noopener" title="Google Scholar · 18 Dec 2026"><svg aria-hidden="true" class="icon i-graph" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V5m7 15V9" stroke-width="2.7"/></svg> Cited by <span class="citation-count">1</span></a></div>
+        </div>
+      </article>
+      <article class="paper compact" data-kind="preprint" data-first="0" hidden>
+        
+        <div class="paper-content">
+          <div class="paper-meta"><span class="venue neutral">Preprint · 2025</span><span class="author-position">Second author</span></div>
+          <h3><a href="https://arxiv.org/abs/2512.21881" rel="noopener" target="_blank">SLIM-Brain: A Data- and Training-Efficient Foundation Model for fMRI Data Analysis</a></h3>
+          <p class="authors">M. Wang*, J. Xia*, <strong>Wenhao Ye</strong>, E. Liu, K. Peng, J. Feng, Q. Liu<sup>†</sup>, H. Wen<sup>†</sup></p>
+          
+          <div class="paper-actions"><a class="resource resource-paper" href="https://arxiv.org/abs/2512.21881" target="_blank" rel="noopener" title="Open on arXiv"><img alt="" width="16" height="16" src="assets/arxiv.png">Paper</a> <a class="resource resource-code" href="https://github.com/OneMore1/SLIM-Brain2026" target="_blank" rel="noopener" title="Open on GitHub"><svg aria-hidden="true" class="icon i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7C5.65.7.5 5.9.5 12.32c0 5.13 3.3 9.48 7.86 11.01.57.11.79-.25.79-.56l-.02-2.17c-3.19.7-3.86-1.37-3.86-1.37-.52-1.35-1.27-1.7-1.27-1.7-1.05-.73.08-.71.08-.71 1.16.09 1.77 1.21 1.77 1.21 1.03 1.78 2.7 1.27 3.35.97.1-.75.4-1.27.73-1.56-2.55-.3-5.23-1.29-5.23-5.74 0-1.27.45-2.3 1.18-3.12-.12-.29-.51-1.48.11-3.07 0 0 .96-.31 3.16 1.19a10.9 10.9 0 0 1 5.75 0c2.2-1.5 3.16-1.19 3.16-1.19.62 1.59.23 2.78.11 3.07.74.82 1.18 1.85 1.18 3.12 0 4.46-2.68 5.44-5.24 5.73.41.36.78 1.07.78 2.16l-.01 3.18c0 .31.2.68.79.56a11.61 11.61 0 0 0 7.83-11.01C23.5 5.9 18.35.7 12 .7Z"/></svg>Code</a> <a class="resource resource-website" href="https://www.fmriatlas.com/models/slim-brain" target="_blank" rel="noopener" title="Open on fMRI Atlas"><img alt="" width="16" height="16" src="assets/fmri-atlas.webp">Website</a><a class="citation-link" data-paper="slim-brain" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=12337790209663387533" target="_blank" rel="noopener" title="Google Scholar · 18 Dec 2026"><svg aria-hidden="true" class="icon i-graph" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V5m7 15V9" stroke-width="2.7"/></svg> Cited by <span class="citation-count">16</span></a></div>
+        </div>
+      </article>
+      </div>
+      <div class="research-foot"><span>* Equal contribution &nbsp; · &nbsp; † Corresponding author</span>
+        <a href="https://www.fmriatlas.com/" rel="noopener" target="_blank">More from our team <img src="assets/fmri-atlas.webp" alt="" width="20" height="20"><strong>fMRI Atlas</strong><svg aria-hidden="true" class="icon i-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </section>
-
-    <section id="research" class="section l1-sec">
-      <div class="section-heading"><h2>Publications &amp; manuscripts</h2><span class="section-aside">7 works</span></div>
-      <div class="research-subbar">
-        <div>
-          <p class="section-caption">More work from our team: <a class="inline-atlas-link" href="https://www.fmriatlas.com/" target="_blank" rel="noopener"><img class="inline-atlas-logo" src="assets/fmri-atlas-logo.png" alt="" width="96" height="96" decoding="async"><span class="atlas-name">fMRI Atlas</span> <span aria-hidden="true">↗</span></a></p>
-          <p class="section-caption"><span>* Equal contribution · † Corresponding author</span></p>
-        </div>
-        
-          <div class="pub-filters" role="group" aria-label="Filter publications">
-            <button type="button" class="pub-filter is-active" data-filter="conference" aria-pressed="true">Accepted</button>
-            <button type="button" class="pub-filter" data-filter="first" aria-pressed="false">First / Co-first</button>
-            <button type="button" class="pub-filter" data-filter="preprint" aria-pressed="false">Preprints</button>
-            <button type="button" class="pub-filter" data-filter="all" aria-pressed="false">All</button>
-          </div>
-
-      </div>
-      <div class="l1-papers" id="publications-list">
-        
-          <article class="paper paper--featured" data-first="1" data-kind="conference">
-            <a class="paper-image" href="https://arxiv.org/abs/2601.23090" target="_blank" rel="noopener" data-zoom-title="Omni-fMRI: A Universal Atlas-Free fMRI Foundation Model" aria-label="Inspect Omni-fMRI figure or read on arXiv"><div class="paper-thumb-stage"><img src="assets/omni-fmri.png" alt="Omni-fMRI dynamic patching and pretraining framework" width="440" height="290"></div><span>Omni-fMRI <em>Zoom</em></span></a>
-            <div class="paper-body"><div class="paper-meta"><span class="venue">ICML 2026</span><span class="author-position">Co-first author</span></div><h3><a href="https://arxiv.org/abs/2601.23090" target="_blank" rel="noopener">Omni-fMRI: A Universal Atlas-Free fMRI Foundation Model</a></h3><p class="authors">M. Wang*, <strong>Wenhao Ye*</strong>, J. Xia, J. Zhang, X. Pan, M. Xu, H. Deng, H. Wen<sup>†</sup>, Q. Liu<sup>†</sup></p><p class="paper-summary">Dynamic patching enables efficient, atlas-free representation learning directly from voxel-level fMRI.</p><div class="paper-links"><a class="citation-link" data-paper="omni-fmri" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=4398920089430550334" target="_blank" rel="noopener" title="Google Scholar citation count"><span aria-hidden="true">↗</span> Cited by <span class="citation-count">17</span></a><a class="action-link action-link--primary" href="https://arxiv.org/abs/2601.23090" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a><a class="action-link" href="https://github.com/OneMore1/Omni-fMRI" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a><a class="action-link action-link--website" href="https://www.fmriatlas.com/models/omni-fmri" target="_blank" rel="noopener" title="View Omni-fMRI on fMRI Atlas">Website <span aria-hidden="true">↗</span></a></div></div>
-          </article>
-          <article class="paper paper--featured" data-first="1" data-kind="conference">
-            <a class="paper-image" href="https://arxiv.org/abs/2606.11500" target="_blank" rel="noopener" data-zoom-title="FlexiBrain: Resolution-Agnostic Voxel-Level Encoding for Native fMRI" aria-label="Inspect FlexiBrain figure or read on arXiv"><div class="paper-thumb-stage"><img src="assets/flexibrain.png" alt="FlexiBrain resolution-agnostic fMRI encoding architecture" width="440" height="290"></div><span>FlexiBrain <em>Zoom</em></span></a>
-            <div class="paper-body"><div class="paper-meta"><span class="venue">ECCV 2026</span><span class="author-position">Co-first author</span></div><h3><a href="https://arxiv.org/abs/2606.11500" target="_blank" rel="noopener">FlexiBrain: Resolution-Agnostic Voxel-Level Encoding for Native fMRI</a></h3><p class="authors">M. Wang*, <strong>Wenhao Ye*</strong>, J. Xia*, M. Xu, H. Wen<sup>†</sup>, Q. Liu<sup>†</sup></p><p class="paper-summary">Physical-unit patching and Mamba-JEPA learn native-space fMRI representations across different acquisition resolutions.</p><div class="paper-links"><a class="citation-link" data-paper="flexibrain" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=4550103037207622450" target="_blank" rel="noopener" title="Google Scholar citation count"><span aria-hidden="true">↗</span> Cited by <span class="citation-count">6</span></a><a class="action-link action-link--primary" href="https://arxiv.org/abs/2606.11500" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a><a class="action-link" href="https://github.com/OneMore1/FlexiBrain" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a><a class="action-link action-link--website" href="https://www.fmriatlas.com/models/flexibrain" target="_blank" rel="noopener" title="View FlexiBrain on fMRI Atlas">Website <span aria-hidden="true">↗</span></a></div></div>
-          </article>
-          <article class="paper paper--featured" data-first="1" data-kind="conference">
-            <a class="paper-image" href="https://arxiv.org/abs/2609.27232" target="_blank" rel="noopener" data-zoom-title="A Scaling Study for fMRI Foundation Models" aria-label="Inspect Scaling Study animated figure or read on arXiv"><div class="paper-thumb-stage"><img src="assets/scaling-study.gif" alt="Animated overview of the scaling study for fMRI foundation models" width="1440" height="796"></div><span>Scaling fMRI models <em>Zoom</em></span></a>
-            <div class="paper-body"><div class="paper-meta"><span class="venue">AAAI 2027</span><span class="author-position">First author</span></div><h3><a href="https://arxiv.org/abs/2609.27232" target="_blank" rel="noopener">A Scaling Study for fMRI Foundation Models</a></h3><p class="authors"><strong>Wenhao Ye</strong>, X. Pan, J. Xia, J. Zhang, J. Yu, M. Wang<sup>†</sup>, Q. Liu<sup>†</sup></p><p class="paper-summary">A controlled scaling study reveals how data size, model capacity, and training duration jointly affect fMRI performance.</p><div class="paper-links"><a class="citation-link" data-paper="scaling-study" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Yru0cJoAAAAJ&amp;citation_for_view=Yru0cJoAAAAJ:UeHWp8X0CEIC" target="_blank" rel="noopener" title="Google Scholar citation count"><span aria-hidden="true">↗</span> Cited by <span class="citation-count">0</span></a><a class="action-link action-link--primary" href="https://arxiv.org/abs/2609.27232" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a><a class="action-link" href="https://github.com/derrz2/neurojepa" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a><a class="action-link action-link--website" href="https://www.fmriatlas.com/models/scaling-study" target="_blank" rel="noopener" title="View Scaling Study on fMRI Atlas">Website <span aria-hidden="true">↗</span></a></div></div>
-          </article>
-
-        
-          <article class="paper paper-text" data-first="0" data-kind="conference">
-            <div class="paper-body">
-              <h3><a href="https://arxiv.org/abs/2606.17742" target="_blank" rel="noopener">BrainWorld: A Structural-Prior World Model for Whole-Brain 4D fMRI Generation</a></h3>
-              <p class="authors">J. Xia, <strong>Wenhao Ye</strong>, J. Zhang, X. Pan, M. Wang<sup>†</sup>, Q. Liu<sup>†</sup></p>
-              <div class="paper-details"><span class="venue">NeurIPS 2026</span><span class="author-position">Second author</span><span class="award"><i class="gold-pip" aria-hidden="true"></i>Oral · Top 0.36%</span><div class="paper-links"><a class="citation-link" data-paper="brainworld" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=3899683479898407188" target="_blank" rel="noopener" title="Google Scholar citation count"><span aria-hidden="true">↗</span> Cited by <span class="citation-count">9</span></a><a class="action-link action-link--primary" href="https://arxiv.org/abs/2606.17742" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a><a class="action-link" href="https://github.com/REDMAO4869/BrainWorld" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a><a class="action-link action-link--website" href="https://www.fmriatlas.com/models/brainworld" target="_blank" rel="noopener" title="View BrainWorld on fMRI Atlas">Website <span aria-hidden="true">↗</span></a></div></div>
-            </div>
-          </article>
-          <article class="paper paper-text" data-first="0" data-kind="conference">
-            <div class="paper-body">
-              <h3><a href="https://arxiv.org/abs/2609.31204" target="_blank" rel="noopener">FlatCLIP: A Geometry-Aware Surface-Level Baseline for fMRI Representation Learning</a></h3>
-              <p class="authors">M. Wang, <strong>Wenhao Ye</strong>, Z. Ning, J. Zuo, J. Xia, H. Wen<sup>†</sup>, Q. Liu<sup>†</sup></p>
-              <div class="paper-details"><span class="venue">NeurIPS 2026</span><span class="author-position">Second author</span><div class="paper-links"><a class="citation-link" data-paper="flatclip" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Yru0cJoAAAAJ&amp;citation_for_view=Yru0cJoAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener" title="Google Scholar citation count"><span aria-hidden="true">↗</span> Cited by <span class="citation-count">0</span></a><a class="action-link action-link--primary" href="https://arxiv.org/abs/2609.31204" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a><a class="action-link" href="https://github.com/OneMore1/FlatClip" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a><a class="action-link action-link--website" href="https://www.fmriatlas.com/models/flatclip" target="_blank" rel="noopener" title="View FlatCLIP on fMRI Atlas">Website <span aria-hidden="true">↗</span></a></div></div>
-            </div>
-          </article>
-          <article class="paper paper-text" data-first="0" data-kind="conference">
-            <div class="paper-body">
-              <h3><a href="https://arxiv.org/abs/2604.12683" target="_blank" rel="noopener">Brain-DiT: A Universal Multi-state fMRI Foundation Model with Metadata-Conditioned Pretraining</a></h3>
-              <p class="authors">J. Xia, <strong>Wenhao Ye</strong>, X. Pan, X. Shen, M. Wang<sup>†</sup>, Q. Liu<sup>†</sup></p>
-              <div class="paper-details"><span class="venue">MICCAI 2026</span><span class="author-position">Second author</span><span class="award"><i class="gold-pip" aria-hidden="true"></i>Best Paper &amp; Young Scientist Award shortlist · Top 0.5%</span><div class="paper-links"><a class="citation-link" data-paper="brain-dit" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=18188580104269528791" target="_blank" rel="noopener" title="Google Scholar citation count"><span aria-hidden="true">↗</span> Cited by <span class="citation-count">13</span></a><a class="action-link action-link--primary" href="https://arxiv.org/abs/2604.12683" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a><a class="action-link" href="https://github.com/REDMAO4869/Brain-DiT" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a><a class="action-link action-link--website" href="https://www.fmriatlas.com/models/brain-dit" target="_blank" rel="noopener" title="View Brain-DiT on fMRI Atlas">Website <span aria-hidden="true">↗</span></a></div></div>
-            </div>
-          </article>
-          <article class="paper paper-text" data-first="0" data-kind="conference">
-            <div class="paper-body">
-              <h3><a href="https://arxiv.org/abs/2610.15450" target="_blank" rel="noopener">CoFlu-Brain: An fMRI Connectivity Foundation Model with Cofluctuation-Based Pretraining</a></h3>
-              <p class="authors">Z. Sui, J. Xia, <strong>Wenhao Ye</strong>, M. Wang<sup>†</sup>, Q. Liu<sup>†</sup></p>
-              <div class="paper-details"><span class="venue">ICLR 2027</span><span class="author-position">Third author</span><div class="paper-links"><a class="citation-link" data-paper="coflu-brain" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Yru0cJoAAAAJ&amp;citation_for_view=Yru0cJoAAAAJ:zYLM7Y9cAGgC" target="_blank" rel="noopener" title="Google Scholar citation count"><span aria-hidden="true">↗</span> Cited by <span class="citation-count">0</span></a><a class="action-link action-link--primary" href="https://arxiv.org/abs/2610.15450" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a></div></div>
-            </div>
-          </article>
-          <article class="paper paper-text" data-first="0" data-kind="preprint" hidden>
-            <div class="paper-body">
-              <h3><a href="https://www.fmriatlas.com/models/brainleap" target="_blank" rel="noopener">BrainLEAP: Brain Atlases Are Spatial Tokenizers for fMRI Foundation Models</a></h3>
-              <p class="authors">M. Wang, <strong>Wenhao Ye</strong>, J. Feng<sup>†</sup>, Q. Liu<sup>†</sup>, H. Wen<sup>†</sup></p>
-              <div class="paper-details"><span class="venue neutral">Preprint · 2026</span><span class="author-position">Second author</span><div class="paper-links"><a class="action-link action-link--primary" href="https://www.fmriatlas.com/models/brainleap" target="_blank" rel="noopener" title="View BrainLEAP on fMRI Atlas">Website <span aria-hidden="true">↗</span></a><a class="action-link" href="https://github.com/OneMore1/BrainLEAP" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a><a class="action-link" href="https://huggingface.co/OneMore1/BrainLEAP" target="_blank" rel="noopener">Weights <span aria-hidden="true">↗</span></a></div></div>
-            </div>
-          </article>
-          <article class="paper paper-text" data-first="0" data-kind="preprint" hidden>
-            <div class="paper-body">
-              <h3><a href="https://arxiv.org/abs/2611.32825" target="_blank" rel="noopener">EEG-World: Context-Conditioned Dynamics of the Watching Brain</a></h3>
-              <p class="authors">J. Zhang*, J. Zuo*, <strong>Wenhao Ye</strong>, J. Xia, X. Chen, M. Wang<sup>†</sup>, Q. Liu<sup>†</sup></p>
-              <div class="paper-details"><span class="venue neutral">Preprint · 2026</span><span class="author-position">Second author</span><div class="paper-links"><a class="citation-link" data-paper="eeg-world" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Yru0cJoAAAAJ&amp;citation_for_view=Yru0cJoAAAAJ:W7OEmFMy1HYC" target="_blank" rel="noopener" title="Google Scholar citation count"><span aria-hidden="true">↗</span> Cited by <span class="citation-count">0</span></a><a class="action-link action-link--primary" href="https://arxiv.org/abs/2611.32825" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a></div></div>
-            </div>
-          </article>
-          <article class="paper paper-text" data-first="0" data-kind="preprint" hidden>
-            <div class="paper-body">
-              <h3><a href="https://arxiv.org/abs/2609.10518" target="_blank" rel="noopener">BrainTaskonomy: Learning How to Pretrain and What to Transfer in fMRI Foundation Models</a></h3>
-              <p class="authors">J. Xia, <strong>Wenhao Ye</strong>, J. Zhang, J. Zuo, M. Wang<sup>†</sup>, Q. Liu<sup>†</sup></p>
-              <div class="paper-details"><span class="venue neutral">Preprint · 2026</span><span class="author-position">Second author</span><div class="paper-links"><a class="citation-link" data-paper="braintaskonomy" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=17710821284854602928" target="_blank" rel="noopener" title="Google Scholar citation count"><span aria-hidden="true">↗</span> Cited by <span class="citation-count">1</span></a><a class="action-link action-link--primary" href="https://arxiv.org/abs/2609.10518" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a><a class="action-link action-link--website" href="https://www.fmriatlas.com/models/braintaskonomy" target="_blank" rel="noopener" title="View BrainTaskonomy on fMRI Atlas">Website <span aria-hidden="true">↗</span></a></div></div>
-            </div>
-          </article>
-          <article class="paper paper-text" data-first="0" data-kind="preprint" hidden>
-            <div class="paper-body">
-              <h3><a href="https://arxiv.org/abs/2512.21881" target="_blank" rel="noopener">SLIM-Brain: A Data- and Training-Efficient Foundation Model for fMRI Data Analysis</a></h3>
-              <p class="authors">M. Wang*, J. Xia*, <strong>Wenhao Ye</strong>, E. Liu, K. Peng, J. Feng, Q. Liu<sup>†</sup>, H. Wen<sup>†</sup></p>
-              <div class="paper-details"><span class="venue neutral">Preprint · 2025</span><span class="author-position">Second author</span><div class="paper-links"><a class="citation-link" data-paper="slim-brain" href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;oe=ASCII&amp;cites=12337790209663387533" target="_blank" rel="noopener" title="Google Scholar citation count"><span aria-hidden="true">↗</span> Cited by <span class="citation-count">15</span></a><a class="action-link action-link--primary" href="https://arxiv.org/abs/2512.21881" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a><a class="action-link" href="https://github.com/OneMore1/SLIM-Brain2026" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a><a class="action-link action-link--website" href="https://www.fmriatlas.com/models/slim-brain" target="_blank" rel="noopener" title="View SLIM-Brain on fMRI Atlas">Website <span aria-hidden="true">↗</span></a></div></div>
-            </div>
-          </article>
-
-      </div>
+    <section id="experience" class="section" aria-labelledby="exp-heading">
+      <div class="section-head"><h2 id="exp-heading">Education &amp; experience</h2></div>
+      <div class="timeline">
+<article class="timeline-item">
+<div class="timeline-date">2025 — Present</div>
+<div class="institution">
+<span aria-hidden="true" class="institution-logo"><span class="logo-crop"><img alt="" decoding="async" height="189" src="assets/sustech.webp" width="190"/></span></span>
+<div class="institution-details"><h3>Southern University of Science and Technology</h3><p>Visiting Research Student · NCC Lab</p><p class="muted">Advised by Prof. Quanying Liu · Since July 2025</p></div>
+</div>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">2023 — 2027</div>
+<div class="institution">
+<span aria-hidden="true" class="institution-logo institution-logo--szu"><span class="logo-crop"><img alt="" decoding="async" height="620" src="assets/szu.webp" width="900"/></span></span>
+<div class="institution-details"><h3>Shenzhen University</h3><p>B.Eng. in Biomedical Engineering</p><p class="muted">Advised by Prof. Baiying Lei · Expected June 2027</p></div>
+</div>
+</article>
+<article class="timeline-item">
+<div class="timeline-date">Jan 2024</div>
+<div class="institution">
+<a aria-label="University of Cambridge coat of arms — image source and credits" class="institution-logo" href="https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_University_of_Cambridge.svg" rel="noopener" target="_blank" title="Coat of arms: Massive hair and Wikimedia Commons contributors · CC BY-SA 3.0"><span class="logo-crop"><img alt="" decoding="async" height="2339" loading="lazy" src="assets/cambridge-coat-of-arms.svg" width="2000"/></span></a>
+<div class="institution-details"><h3>University of Cambridge</h3><p>Winter School</p></div>
+</div>
+</article>
+</div>
     </section>
-
-    <section id="experience" class="section l1-sec">
-      <div class="section-heading"><h2>Education &amp; experience</h2></div>
-      <div class="l1-timeline">
-        
-          <article class="timeline-item">
-            <div class="timeline-date">2025 — Present</div>
-            <div class="institution">
-              <span class="institution-logo" aria-hidden="true"><span class="logo-crop"><img src="assets/sustech-logo.png" alt="" width="190" height="189" decoding="async"></span></span>
-              <div class="institution-details"><h3>Southern University of Science and Technology</h3><p>Visiting Research Student · NCC Lab</p><p class="muted">Advisor: Prof. Quanying Liu · Since July 2025</p></div>
-            </div>
-          </article>
-          <article class="timeline-item">
-            <div class="timeline-date">2023 — 2027</div>
-            <div class="institution">
-              <span class="institution-logo institution-logo--szu" aria-hidden="true"><span class="logo-crop"><img src="assets/szu-identity.png" alt="" width="900" height="620" decoding="async"></span></span>
-              <div class="institution-details"><h3>Shenzhen University</h3><p>B.Eng. in Biomedical Engineering</p><p class="muted">Advisor: Prof. Baiying Lei · Expected June 2027</p></div>
-            </div>
-          </article>
-          <article class="timeline-item">
-            <div class="timeline-date">Jan 2024</div>
-            <div class="institution">
-              <a class="institution-logo" href="https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_University_of_Cambridge.svg" target="_blank" rel="noopener" aria-label="University of Cambridge coat of arms — image source and credits" title="Coat of arms: Massive hair and Wikimedia Commons contributors · CC BY-SA 3.0"><span class="logo-crop"><img src="assets/cambridge-coat-of-arms.svg" alt="" width="2000" height="2339" decoding="async"></span></a>
-              <div class="institution-details"><h3>University of Cambridge</h3><p>Winter School</p></div>
-            </div>
-          </article>
-
-      </div>
-    </section>
-
-    <section id="personal" class="section l1-sec">
-      <div class="section-heading"><h2>Beyond research</h2><span class="section-aside">Music &amp; travel</span></div>
+    <section id="personal" class="section" aria-labelledby="beyond-heading">
+      <div class="section-head"><h2 id="beyond-heading">Beyond research</h2></div>
       <div class="personal-grid">
-        <div class="hobby-card">
-          <div class="hobby-head">
-            <span class="hobby-icon hobby-icon--music" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-            </span>
-            <h3>Music</h3>
-          </div>
-          <p>I love <strong>music</strong>. I have learned to play the piano for over 10 years and also enjoy composing, though I am not actively writing music at the moment.</p>
-        </div>
-        <div class="hobby-card">
-          <div class="hobby-head">
-            <span class="hobby-icon hobby-icon--travel" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-            </span>
-            <h3>Travel</h3>
-          </div>
-          <p>I love <strong>traveling</strong> and exploring different cities and cultures—I have been to <strong>more than 10 countries</strong> around the world.</p>
-        </div>
-      </div>
-
-      <div id="travel-map" class="travel-map-card" aria-label="World map of places visited">
-        <div class="travel-map-head">
-          <div class="travel-map-title">
-            <h3>Travel footprints</h3>
-            <span class="travel-map-count">13 countries · 53 places</span>
-          </div>
-          <div class="travel-map-views" role="group" aria-label="Map region zoom">
-            <button type="button" class="pub-filter is-active" data-map-view="overview" aria-pressed="true">Overview</button>
-            <button type="button" class="pub-filter" data-map-view="asia" aria-pressed="false">East &amp; SE Asia</button>
-            <button type="button" class="pub-filter" data-map-view="europe" aria-pressed="false">Europe</button>
-          </div>
-        </div>
-        <div class="travel-map-stage">
-          <svg class="travel-map-svg" viewBox="424 56 508 226" role="img" aria-label="Interactive travel map showing Wenhao Ye's home base in Guangdong and Hong Kong and visited cities across 13 countries in Europe, the Middle East, and Asia"></svg>
-          <div class="travel-map-tooltip" hidden role="status" aria-live="polite"></div>
-        </div>
-        <div class="travel-map-foot">
-          <div class="travel-legend" aria-label="Map marker legend">
-            <span class="legend-item"><i class="legend-dot legend-dot--base" aria-hidden="true"></i>Home base (Guangdong &amp; HK)</span>
-            <span class="legend-item"><i class="legend-dot legend-dot--single" aria-hidden="true"></i>1 visit</span>
-            <span class="legend-item"><i class="legend-dot legend-dot--mid" aria-hidden="true"></i>2–3 visits</span>
-            <span class="legend-item"><i class="legend-dot legend-dot--high" aria-hidden="true"></i>4–5 visits</span>
-          </div>
-          <span class="travel-hint">Hover or tap a dot for details</span>
-        </div>
-      </div>
+<div class="hobby-card">
+<div class="hobby-head">
+<span aria-hidden="true" class="hobby-icon hobby-icon--music">
+<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+</span>
+<h3>Music</h3>
+</div>
+<p>I’ve played the piano for over ten years. I also enjoy composing, though I’m taking a break from writing music at the moment.</p>
+</div>
+<div class="hobby-card">
+<div class="hobby-head">
+<span aria-hidden="true" class="hobby-icon hobby-icon--travel">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>
+</span>
+<h3>Travel</h3>
+</div>
+<p>I love exploring new cities and learning about local cultures. So far, I’ve visited 13 countries.</p>
+</div>
+</div>
+      <div aria-label="World map of places visited" class="travel-map-card" id="travel-map">
+<div class="travel-map-head">
+<div class="travel-map-title">
+<h3>Travel footprints</h3>
+<span class="travel-map-count">13 countries · 53 places</span>
+</div>
+<div id="map-controls"><div class="track map-track" role="radiogroup" aria-label="Region">
+<button data-map-view="overview" type="button">Overview</button>
+<button data-map-view="asia" type="button">East &amp; SE Asia</button>
+<button data-map-view="europe" type="button">Europe</button>
+</div></div>
+</div>
+<div class="travel-map-stage">
+<svg aria-label="Interactive travel map showing Wenhao Ye's home base in Guangdong and Hong Kong and visited cities across 13 countries in Europe, the Middle East, and Asia" class="travel-map-svg" role="group" viewBox="424 56 508 226"></svg>
+<div aria-live="polite" class="travel-map-tooltip" hidden="" role="status"></div>
+</div>
+<div class="travel-map-foot">
+<div aria-label="Map marker legend" class="travel-legend">
+<span class="legend-item"><i aria-hidden="true" class="legend-dot legend-dot--base"></i>Home base (Guangdong &amp; HK)</span>
+<span class="legend-item"><i aria-hidden="true" class="legend-dot legend-dot--single"></i>1 visit</span>
+<span class="legend-item"><i aria-hidden="true" class="legend-dot legend-dot--mid"></i>2–3 visits</span>
+<span class="legend-item"><i aria-hidden="true" class="legend-dot legend-dot--high"></i>4–5 visits</span>
+</div>
+<span class="travel-hint">Hover, tap or use the arrow keys</span>
+</div>
+</div>
     </section>
   </main>
-
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p>Wenhao Ye <span>·</span> Last updated December 2026</p>
-      <div class="footer-right">
-        <button id="motion-toggle" class="motion-toggle" type="button" aria-controls="ambient-network" aria-pressed="false" hidden><span class="motion-dot" aria-hidden="true"></span><span class="motion-label">Pause motion</span></button>
-        <a href="#about">Back to top <span aria-hidden="true">↑</span></a>
-      </div>
-    </div>
+  <footer class="wrap">
+    <p>Wenhao Ye &nbsp;·&nbsp; Updated December 2026</p>
+    <button type="button" id="motion-toggle" aria-controls="ambient-network wy-brain"><svg aria-hidden="true" class="icon i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg><svg aria-hidden="true" class="icon i-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg><span class="motion-label">Pause motion</span></button>
+    <a href="#about">Back to top <svg aria-hidden="true" class="icon i-up" viewBox="0 0 24 24"><path d="M12 4v16M5 11l7-7 7 7"/></svg></a>
   </footer>
-
-
-  <div id="figure-lightbox" class="lb-backdrop" hidden role="dialog" aria-modal="true" aria-label="Figure preview">
-    <div class="lb-dialog">
-      <div class="lb-head">
-        <p class="lb-title"></p>
-        <div class="lb-actions">
-          <a class="lb-link" href="#" target="_blank" rel="noopener">Open arXiv ↗</a>
-          <button type="button" class="lb-close" aria-label="Close figure preview">×</button>
-        </div>
-      </div>
-      <div class="lb-stage"><img class="lb-img" src="" alt=""></div>
-    </div>
-  </div>
-
+  <dialog id="contact" aria-labelledby="contact-title">
+    <button type="button" data-close aria-label="Close"><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <h2 id="contact-title">Get in touch</h2>
+    <p>I’m looking for a position starting in <strong>Fall 2027</strong>. I’m also happy to answer questions about my work or discuss a collaboration.</p>
+    <div class="email-row"><a href="mailto:wenhao041211@gmail.com"><svg aria-hidden="true" class="icon i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 8.5 6.5L20.5 6"/></svg>wenhao041211@gmail.com</a><button type="button" data-copy="wenhao041211@gmail.com" aria-label="Copy email address" title="Copy email"><svg aria-hidden="true" class="icon i-copy" viewBox="0 0 24 24"><rect x="8.5" y="9" width="12" height="12" rx="2"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></button></div>
+    <div id="copy-note" role="status"></div>
+  </dialog>
+  <dialog id="figure-preview" aria-labelledby="fig-title">
+    <button type="button" data-close aria-label="Close"><svg aria-hidden="true" class="icon i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <h3 id="fig-title"></h3>
+    <div class="preview-scroll"><img id="preview-img" alt=""><video id="preview-video" playsinline loop muted preload="none" hidden></video></div>
+    <div class="preview-foot"><button type="button" aria-pressed="false" id="zoom"><svg aria-hidden="true" class="icon i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg> <span>Zoom in</span></button><a id="source" target="_blank" rel="noopener">Open arXiv <svg aria-hidden="true" class="icon i-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </dialog>
 </body>
 </html>

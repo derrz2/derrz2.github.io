@@ -91,7 +91,7 @@
     return node;
   }
 
-  // Natural Earth I projection matching assets/world-map.json
+  // Natural Earth I projection matching assets/world-map.js
   const L0 = 0.8707, L1 = -0.131979, L2 = -0.013791, L3 = 0.003971, L4 = -0.001529;
   const D0 = 1.007226, D1 = 0.015085, D2 = -0.044475, D3 = 0.028874, D4 = -0.005916;
 
@@ -127,8 +127,28 @@
   let currentVB = [...VIEWS.overview];
   let animRaf = 0;
   let activeDot = null;
-  let markerItems = [];
-  let labelItems = [];
+  const markerItems = [];
+  const labelItems = [];
+  let visible = [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // One Tab stop for the map. Arrow keys travel between the visible cities.
+  function updateTabStop(item) {
+    for (const marker of markerItems) {
+      marker.group.tabIndex = marker === item ? 0 : -1;
+    }
+  }
+
+  function updateVisibleMarkers() {
+    const [left, top, width, height] = currentVB;
+    visible = markerItems.filter(({ x, y, group }) => {
+      const inView = x >= left && x <= left + width && y >= top && y <= top + height;
+      group.style.display = inView ? '' : 'none';
+      return inView;
+    });
+    // Prefer the home base or most visited city in the region.
+    updateTabStop(visible.at(-1));
+  }
 
   function scaleForView(vbWidth) {
     return Math.pow(vbWidth / 508, 0.78);
@@ -159,13 +179,13 @@
     }
   }
 
-  function positionTooltip(place, x, y) {
-    const rect = svg.getBoundingClientRect();
-    const stageRect = stage.getBoundingClientRect();
-    const [vx, vy, vw, vh] = currentVB;
-    const relX = ((x - vx) / vw) * rect.width + (rect.left - stageRect.left);
-    const relY = ((y - vy) / vh) * rect.height + (rect.top - stageRect.top);
-
+  function showTooltip(item) {
+    if (!item || animRaf) return hideTooltip();
+    if (activeDot === item) return;
+    activeDot?.group.classList.remove('is-hovered');
+    activeDot = item;
+    item.group.classList.add('is-hovered');
+    const { place } = item;
     const badgeText = place.base
       ? 'Home base'
       : `${place.visits} visit${place.visits === 1 ? '' : 's'}`;
@@ -173,14 +193,21 @@
       `<div class="tm-tip-head"><strong>${place.name}</strong><span class="tm-tip-badge ${place.base ? 'is-base' : ''}">${badgeText}</span></div>` +
       `<div class="tm-tip-country">${place.country}</div>`;
     tooltip.hidden = false;
+    positionTooltip();
+  }
 
+  function positionTooltip() {
+    if (!activeDot) return;
+    const rect = activeDot.core.getBoundingClientRect();
+    const stageRect = stage.getBoundingClientRect();
+    const relX = rect.left + rect.width / 2 - stageRect.left;
+    const relY = rect.top + rect.height / 2 - stageRect.top;
     const tw = tooltip.offsetWidth;
     const th = tooltip.offsetHeight;
-    const pad = 10;
-    let left = relX - tw / 2;
-    left = Math.max(pad, Math.min(stageRect.width - tw - pad, left));
-    let top = relY - th - 14;
-    if (top < pad) top = relY + 14;
+    const pad = 6;
+    const left = Math.max(pad, Math.min(stageRect.width - tw - pad, relX - tw / 2));
+    const above = relY - th - 14;
+    const top = above >= pad ? above : Math.max(pad, Math.min(stageRect.height - th - pad, relY + 14));
 
     tooltip.style.left = `${left.toFixed(1)}px`;
     tooltip.style.top = `${top.toFixed(1)}px`;
@@ -195,6 +222,7 @@
   }
 
   function animateToView(viewKey) {
+    if (viewKey === currentView) return;
     const target = VIEWS[viewKey] || VIEWS.overview;
     currentView = viewKey;
     hideTooltip();
@@ -202,36 +230,32 @@
     viewBtns.forEach(btn => {
       const on = btn.dataset.mapView === viewKey;
       btn.classList.toggle('is-active', on);
-      btn.setAttribute('aria-pressed', String(on));
     });
 
     if (animRaf) cancelAnimationFrame(animRaf);
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
+    function finish() {
+      animRaf = 0;
       currentVB = [...target];
       svg.setAttribute('viewBox', currentVB.join(' '));
       applyMarkerScale(currentVB[2]);
-      return;
+      updateVisibleMarkers();
     }
+    if (reducedMotion.matches || document.documentElement.dataset.motion === 'off') return finish();
 
+    updateTabStop(null);
+    for (const item of markerItems) item.group.style.display = '';
     const start = [...currentVB];
     const t0 = performance.now();
     const duration = 380;
 
     function tick(now) {
       const raw = Math.min(1, (now - t0) / duration);
+      if (raw === 1) return finish();
       const ease = 1 - Math.pow(1 - raw, 3);
       currentVB = start.map((s, i) => s + (target[i] - s) * ease);
       svg.setAttribute('viewBox', currentVB.map(v => v.toFixed(2)).join(' '));
       applyMarkerScale(currentVB[2]);
-      if (raw < 1) {
-        animRaf = requestAnimationFrame(tick);
-      } else {
-        currentVB = [...target];
-        svg.setAttribute('viewBox', currentVB.join(' '));
-        applyMarkerScale(currentVB[2]);
-        animRaf = 0;
-      }
+      animRaf = requestAnimationFrame(tick);
     }
     animRaf = requestAnimationFrame(tick);
   }
@@ -240,130 +264,177 @@
     btn.addEventListener('click', () => animateToView(btn.dataset.mapView));
   });
 
-  stage.addEventListener('mouseleave', hideTooltip);
-  stage.addEventListener('click', e => {
-    if (!e.target.closest('.tm-marker')) hideTooltip();
+  // Cities can be closer than their touch targets. Pick the nearest centre,
+  // regardless of paint order, and leave the SVG's focus order intact.
+  function nearest(event) {
+    const matrix = svg.getScreenCTM();
+    if (!matrix || animRaf) return;
+    let result;
+    let distance = event.pointerType === 'touch' ? 21 : 12;
+    for (const item of visible) {
+      const dx = matrix.a * item.x + matrix.e - event.clientX;
+      const dy = matrix.d * item.y + matrix.f - event.clientY;
+      const d = Math.hypot(dx, dy);
+      if (d <= distance) {
+        distance = d;
+        result = item;
+      }
+    }
+    return result;
+  }
+
+  svg.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse') showTooltip(nearest(event));
   });
+  svg.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') hideTooltip();
+  });
+  svg.addEventListener('click', event => {
+    // Assistive technologies may send a click with no pointer coordinates.
+    const item = event.detail === 0
+      ? visible.find(marker => marker.group.contains(event.target))
+      : nearest(event);
+    if (item) item.group.focus({ preventScroll: true });
+    showTooltip(item);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!svg.contains(event.target)) hideTooltip();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') hideTooltip();
+  });
+  window.addEventListener('resize', positionTooltip);
 
-  fetch('assets/world-map.json')
-    .then(r => {
-      if (!r.ok) throw new Error('Map data unavailable');
-      return r.json();
-    })
-    .then(data => {
-      const project = makeProjector(data.projection);
-      svg.setAttribute('viewBox', VIEWS.overview.join(' '));
-      svg.innerHTML = '';
+  function drawMap(data) {
+    const project = makeProjector(data.projection);
+    svg.setAttribute('viewBox', VIEWS.overview.join(' '));
+    svg.innerHTML = '';
 
-      // 1. Subtle globe backdrop & clip
-      const defs = el('defs');
-      const clip = el('clipPath', { id: 'tm-globe-clip' });
-      clip.appendChild(el('path', { d: data.frame }));
-      defs.appendChild(clip);
-      svg.appendChild(defs);
+    // 1. Subtle globe backdrop & clip
+    const defs = el('defs');
+    const clip = el('clipPath', { id: 'tm-globe-clip' });
+    clip.appendChild(el('path', { d: data.frame }));
+    defs.appendChild(clip);
+    svg.appendChild(defs);
 
-      svg.appendChild(el('path', { d: data.frame, class: 'tm-ocean' }));
+    svg.appendChild(el('path', { d: data.frame, class: 'tm-ocean' }));
 
-      // 2. Delicate graticule
-      const gratGroup = el('g', { class: 'tm-graticule', 'clip-path': 'url(#tm-globe-clip)' });
-      for (const d of data.graticule) {
-        gratGroup.appendChild(el('path', { d }));
-      }
-      svg.appendChild(gratGroup);
+    // 2. Delicate graticule
+    const gratGroup = el('g', { class: 'tm-graticule', 'clip-path': 'url(#tm-globe-clip)' });
+    for (const d of data.graticule) {
+      gratGroup.appendChild(el('path', { d }));
+    }
+    svg.appendChild(gratGroup);
 
-      // 3. Land polygons
-      const landGroup = el('g', { class: 'tm-land', 'clip-path': 'url(#tm-globe-clip)' });
-      for (const d of data.paths) {
-        landGroup.appendChild(el('path', { d, 'fill-rule': 'evenodd' }));
-      }
-      svg.appendChild(landGroup);
+    // 3. Land polygons
+    const landGroup = el('g', { class: 'tm-land', 'clip-path': 'url(#tm-globe-clip)' });
+    for (const d of data.paths) {
+      landGroup.appendChild(el('path', { d, 'fill-rule': 'evenodd' }));
+    }
+    svg.appendChild(landGroup);
 
-      // Globe outline on top of ocean/land edges
-      svg.appendChild(el('path', { d: data.frame, class: 'tm-frame' }));
+    // Globe outline on top of ocean/land edges
+    svg.appendChild(el('path', { d: data.frame, class: 'tm-frame' }));
 
-      // 4. City markers (draw smallest first, highest visits and Home Base on top)
-      const ordered = [...PLACES].sort((a, b) => {
-        if (a.base !== b.base) return a.base ? 1 : -1;
-        return a.visits - b.visits;
+    // 4. City markers (draw smallest first, highest visits and Home Base on top)
+    const ordered = [...PLACES].sort((a, b) => {
+      if (a.base !== b.base) return a.base ? 1 : -1;
+      return a.visits - b.visits;
+    });
+
+    const markersGroup = el('g', { class: 'tm-markers' });
+    const labelsGroup = el('g', { class: 'tm-labels', 'aria-hidden': 'true' });
+
+    for (const place of ordered) {
+      const [x, y] = project(place.lat, place.lon);
+      const tier = dotTier(place);
+      const r = baseRadius(place);
+      const ariaLabel = place.base
+        ? `${place.name}, ${place.country} — Home base`
+        : `${place.name}, ${place.country} — ${place.visits} visit${place.visits === 1 ? '' : 's'}`;
+
+      const g = el('g', {
+        class: `tm-marker tm-marker--${tier}`,
+        tabindex: '-1',
+        role: 'button',
+        'aria-keyshortcuts': 'ArrowLeft ArrowRight ArrowUp ArrowDown',
+        'aria-label': ariaLabel
       });
 
-      const markersGroup = el('g', { class: 'tm-markers' });
-      const labelsGroup = el('g', { class: 'tm-labels', 'aria-hidden': 'true' });
-
-      for (const place of ordered) {
-        const [x, y] = project(place.lat, place.lon);
-        const tier = dotTier(place);
-        const r = baseRadius(place);
-        const ariaLabel = place.base
-          ? `${place.name}, ${place.country} — Home base`
-          : `${place.name}, ${place.country} — ${place.visits} visit${place.visits === 1 ? '' : 's'}`;
-
-        const g = el('g', {
-          class: `tm-marker tm-marker--${tier}`,
-          tabindex: '0',
-          role: 'button',
-          'aria-label': ariaLabel
-        });
-
-        let halo = null;
-        if (place.base || place.visits >= 2) {
-          halo = el('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: (r + 2.4).toFixed(2), class: 'tm-halo' });
-          g.appendChild(halo);
-        }
-
-        const core = el('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: r.toFixed(2), class: 'tm-core' });
-        g.appendChild(core);
-
-        const hit = el('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: Math.max(r + 1.5, 6.5).toFixed(2), class: 'tm-hit' });
-        g.appendChild(hit);
-
-        const item = { place, x, y, baseR: r, group: g, core, halo, hit };
-        markerItems.push(item);
-
-        const activate = () => {
-          if (activeDot && activeDot !== item) activeDot.group.classList.remove('is-hovered');
-          activeDot = item;
-          g.classList.add('is-hovered');
-          markersGroup.appendChild(g);
-          positionTooltip(place, x, y);
-        };
-
-        g.addEventListener('mouseenter', activate);
-        g.addEventListener('focus', activate);
-        g.addEventListener('blur', hideTooltip);
-        g.addEventListener('click', e => {
-          e.stopPropagation();
-          activate();
-        });
-
-        markersGroup.appendChild(g);
-
-        if (place.labelRegion && place.label) {
-          const text = el('text', {
-            x: x.toFixed(2),
-            y: y.toFixed(2),
-            class: place.base ? 'tm-label tm-label--base' : 'tm-label',
-            'text-anchor': place.anchor || 'start'
-          });
-          text.textContent = place.label;
-          labelsGroup.appendChild(text);
-          labelItems.push({
-            node: text,
-            region: place.labelRegion,
-            x,
-            y,
-            dx: place.dx || 0,
-            dy: place.dy || 0
-          });
-        }
+      let halo = null;
+      if (place.base || place.visits >= 2) {
+        halo = el('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: (r + 2.4).toFixed(2), class: 'tm-halo' });
+        g.appendChild(halo);
       }
 
-      svg.appendChild(markersGroup);
-      svg.appendChild(labelsGroup);
-      applyMarkerScale(VIEWS.overview[2]);
-      root.classList.add('is-ready');
-    })
-    .catch(() => {
-      stage.innerHTML = '<p class="tm-fallback">World travel map preview unavailable.</p>';
-    });
+      const core = el('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: r.toFixed(2), class: 'tm-core' });
+      g.appendChild(core);
+
+      const hit = el('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: Math.max(r + 1.5, 6.5).toFixed(2), class: 'tm-hit' });
+      g.appendChild(hit);
+
+      const item = { place, x, y, baseR: r, group: g, core, halo, hit };
+      markerItems.push(item);
+
+      g.addEventListener('focus', () => {
+        if (animRaf) return;
+        updateTabStop(item);
+        showTooltip(item);
+      });
+      g.addEventListener('blur', hideTooltip);
+      g.addEventListener('keydown', event => {
+        if (animRaf) return;
+        const index = visible.indexOf(item);
+        let next;
+        switch (event.key) {
+          case 'ArrowLeft': case 'ArrowUp': next = index - 1; break;
+          case 'ArrowRight': case 'ArrowDown': next = (index + 1) % visible.length; break;
+          case 'Home': next = 0; break;
+          case 'End': next = visible.length - 1; break;
+          case 'Enter': case ' ': next = index; break;
+          default: return;
+        }
+        event.preventDefault();
+        const target = visible.at(next);
+        target.group.focus({ preventScroll: true });
+        showTooltip(target);
+      });
+
+      markersGroup.appendChild(g);
+
+      if (place.labelRegion && place.label) {
+        const text = el('text', {
+          x: x.toFixed(2),
+          y: y.toFixed(2),
+          class: place.base ? 'tm-label tm-label--base' : 'tm-label',
+          'text-anchor': place.anchor || 'start'
+        });
+        text.textContent = place.label;
+        labelsGroup.appendChild(text);
+        labelItems.push({
+          node: text,
+          region: place.labelRegion,
+          x,
+          y,
+          dx: place.dx || 0,
+          dy: place.dy || 0
+        });
+      }
+    }
+
+    svg.appendChild(markersGroup);
+    svg.appendChild(labelsGroup);
+    applyMarkerScale(VIEWS.overview[2]);
+    updateVisibleMarkers();
+    root.classList.add('is-ready');
+  }
+
+  if (typeof travelMapGeometry !== 'undefined') {
+    drawMap(travelMapGeometry);
+    // A keyboard selection can arrive while the deferred geometry is loading.
+    const selected = viewBtns.find(btn => btn.getAttribute('aria-checked') === 'true');
+    if (selected) animateToView(selected.dataset.mapView);
+  } else {
+    stage.innerHTML = '<p class="tm-fallback">World travel map preview unavailable.</p>';
+  }
 })();
